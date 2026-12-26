@@ -1,138 +1,31 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-
 <head>
-    <link rel="icon" href="favicon.ico" type="image/x-icon">  
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>厂长看看 - 资源使用教程</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
-            margin: 20px; 
-            background-color: #f4f4f4;
-        }
-
-        h1 {
-            color: #333;
-            text-align: center;
-            margin-bottom: 20px; 
-        }
-
-        h2 {
-            color: #555;
-            margin-top: 20px; /* 添加顶部间距 */
-        }
-
-        p {
-            color: #666;
-            margin-bottom: 15px; /* 添加底部间距 */
-        }
-
-        strong {
-            color: #007BFF;
-        }
-
-        img {
-            max-width: 100%;
-            height: auto;
-            display: block;
-            margin: 20px auto;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
-        }
-
-        ul {
-            list-style-type: none;
-            padding: 0;
-            margin-top: 20px; /* 添加顶部间距 */
-        }
-
-        li {
-            color: #FF0000;
-            font-weight: bold;
-            text-align: center;
-            margin-bottom: 10px; /* 添加底部间距 */
-        }
-
-        .back-button {
-            position: fixed;
-            top: 20px;
-            left: 20px;
-            padding: 10px 20px;
-            background-color: #007BFF;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 16px;
-            text-decoration: none;
-            z-index: 1000;
-        }
-
-        .back-button:hover {
-            background-color: #0056b3;
-        }
-
-        .jump-button {
-            display: block;
-            width: 200px;
-            margin: 30px auto;
-            padding: 15px 30px;
-            background-color: #28a745;
-            color: white;
-            text-align: center;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 18px;
-            text-decoration: none;
-            transition: background-color 0.3s;
-        }
-    
-        .jump-button:hover {
-            background-color: #218838;
-        }
-    </style>
-    <script>
-        function goBack() {
-            window.history.back();
-            // 如果history.back()失效，则尝试使用替代方案
-            setTimeout(function() {
-                if (document.referrer) {
-                    window.location.href = document.referrer;
-                } else {
-                    window.close(); // 如果没有来源页面，则关闭当前页面
-                }
-            }, 100);
-        }
-    </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>使用教程 | 厂长看看</title>
+  <link rel="icon" type="image/x-icon" sizes="48x48" href="../favicon.ico?v=df27b7ac">
+  <link rel="stylesheet" href="../css/watch.css">
 </head>
-
-<body>
-    <a onclick="goBack()" class="back-button" style="cursor: pointer;">返回上一页</a>
-    <h1>厂长看看 - 资源使用教程</h1>
-    <h2>1. 首先打开你需要看的视频链接</h2>
-    <p><strong>这里在网站里面有一些快捷跳转入口</strong></p>
-    <img src="zero.png" alt="image-20250127001338980">
-    <p><strong>这里我以优酷视频为例 我这里想看甄嬛传</strong></p>
-    <img src="1.jpg" alt="1">
-    <h2>2. 打开甄嬛传视频页 复制地址栏URL地址</h2>
-    <img src="2.jpg" alt="2">
-    <h2>3. 回到我们的网站，将视频链接粘贴到地址栏并点击GO</h2>
-    <img src="4.jpg" alt="4">
-    <p><strong>可以开始享用啦！！！</strong></p>
-    <img src="over.jpg" alt="over">
-    <ul>
-        <li>！！！！不要相信视频中任何广告！！！！</li>
-        <li>！！！！不要相信视频中任何广告！！！！</li>
-        <li>！！！！不要相信视频中任何广告！！！！</li>
-        <li>！！！！不要相信视频中任何广告！！！！</li>
-        <li>！！！！不要相信视频中任何广告！！！！</li>
-    </ul>
-    <a href="https://vip.7758527.xyz" class="jump-button">点击进入主站</a>
+<body class="guide">
+  <header>
+    <div class="wrap bar">
+      <a href="../index.html"><img class="logo" src="../favicon.ico?v=df27b7ac" width="48" height="48" alt="">厂长看看</a>
+      <a href="../index.html">← 返回播放器</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>使用教程</h1>
+    <ol>
+      <li><h2>复制视频地址</h2><p>从首页下方打开视频平台，进入要看的那一集，复制浏览器地址栏里的完整链接。也可以使用有权访问的 MP4、WebM 或 M3U8 直链。</p></li>
+      <li><h2>粘贴并选择线路</h2><p>在「视频地址」旁点击「粘贴」。如果浏览器没有授权，可长按输入框粘贴，或按 Ctrl + V（Mac 使用 ⌘ + V）。</p><p>视频网页默认使用 MacCMS 线路。使用默认线路或「自动选择」时，常见视频直链会在浏览器中直接播放。视频网页会将完整地址发给提示中显示的第三方线路。含私人令牌的地址请勿交给第三方。</p></li>
+      <li><h2>开始播放</h2><p>点击「开始播放」或按回车。网页线路出现空白时，可点击播放器下方的「下一线路」，或选择「新窗口播放」。使用第三方页面时，请勿轻信广告或下载提示。</p></li>
+    </ol>
+    <h2>常见问题</h2>
+    <details><summary>直链无法播放怎么办？</summary><p>对于没有文件后缀的媒体链接，可先手动选择「直接播放」。请检查地址是否过期、视频格式是否受浏览器支持，以及视频源是否允许跨域访问。HTTPS 页面上的 HTTP 视频也可能被浏览器阻止。</p></details>
+    <details><summary>点击播放后为什么没有声音或画面？</summary><p>部分浏览器会阻止自动播放，请再点一次视频内的播放按钮。若第三方页面禁止嵌入，请尝试新窗口，并允许本站打开弹出窗口。平台要求登录或授权时，请回到原平台观看。</p></details>
+    <details><summary>如何找回链接或清空播放记录？</summary><p>打开「播放记录」，点击任一条即可填回地址和线路。「清空记录」会删除当前标签页保存的链接。最多保留 10 条，浏览器允许时会另外记住上次使用的线路。</p></details>
+    <a class="primary" href="../index.html">返回播放器</a>
+  </main>
 </body>
-
 </html>
