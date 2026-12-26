@@ -17,7 +17,7 @@ button:hover,a:hover{color:var(--mint)}
 h1,h2,p{margin:0}
 svg{width:1.35em;height:1.35em;flex:none}
 .wrap{width:min(1220px,100% - 2 * var(--gap));margin-inline:auto}
-header,nav,h1,.heading,.field,.sub,#tools,footer{display:flex;align-items:center}
+header,nav,h1,.heading,.field,.sub,#tools{display:flex;align-items:center}
 header,.heading,.sub,footer{justify-content:space-between}
 header{height:var(--bar);position:relative;z-index:2}
 h1{font-size:23px;font-weight:740;letter-spacing:1px;gap:7px}
@@ -88,8 +88,8 @@ option,optgroup{background:var(--surface);color:var(--ink)}
 .links a:hover{background:var(--surface);color:var(--mint)}
 .links i{transition:transform .2s}
 .links a:hover i{transform:translateY(-3px)}
-footer{gap:20px;margin-top:clamp(38px,5vw,86px);color:#97a8ad;font-size:13px;border-top:1px solid #ffffff17;padding:24px 0 34px}
-footer a{flex:none}
+footer{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 20px;margin-top:clamp(38px,5vw,86px);color:#97a8ad;font-size:13px;border-top:1px solid #ffffff17;padding:24px 0 34px}
+footer .project-credit{grid-column:1/-1;justify-self:center;text-align:center;white-space:normal;min-height:28px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#97a8ad66}
 dialog{width:min(460px,92vw);max-height:80dvh;border:1px solid var(--line);background:var(--surface);border-radius:18px;padding:22px;color:var(--ink)}
 dialog::backdrop{background:#03090bba}
 dialog .heading{margin-bottom:8px}
@@ -103,7 +103,7 @@ dialog p, #entries{font-size:14px;color:var(--soft)}
   .links{grid-template-columns:repeat(4,1fr)}
   .links a{justify-content:flex-start;padding-left:10%}
   .dock{grid-template-columns:minmax(0,1fr) 190px 150px}
-  footer{flex-direction:column;text-align:center;gap:10px}
+  footer{grid-template-columns:1fr;justify-items:center;text-align:center;gap:10px}
 }
 @media(max-width:800px){
   :root{--bar:68px;--stage:395px}
