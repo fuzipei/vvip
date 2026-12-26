@@ -1,0 +1,63 @@
+name: Deploy Cloudflare Workers
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vvip-workers-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+
+      - name: Prepare static assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir dist
+          git archive --format=tar HEAD -- index.html a.html favicon.ico Sitemap.xml sitemap.txt \
+            css help images js version ':!*.bak' ':!**/.*' | tar -xf - -C dist
+          for file in index.html favicon.ico css/watch.css js/watch.js js/hls.light.min.js \
+            images/lake.webp help/index.html version/update.json; do
+            test -s "dist/$file" || { echo "::error::Missing site asset $file"; exit 1; }
+          done
+          node --check dist/js/watch.js
+          node -e "JSON.parse(require('node:fs').readFileSync('dist/version/update.json', 'utf8'))"
+          grep -q '<option value="https://' dist/index.html || { echo "::error::Missing CZApp routes"; exit 1; }
+
+      - name: Check Cloudflare credentials
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [[ -z "$CLOUDFLARE_API_TOKEN" || -z "$CLOUDFLARE_ACCOUNT_ID" ]]; then
+            echo "::error::Set CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID in repository Actions secrets."
+            exit 1
+          fi
+
+      - name: Deploy site to Workers
+        uses: cloudflare/wrangler-action@953926a2e2182532811c01a25e53647d93bf07c0 # v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: '4.177.0'
+          command: deploy --config wrangler.jsonc
