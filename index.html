@@ -11,8 +11,11 @@
   <link rel="stylesheet" href="css/cinema.css">
   <script defer src="js/watch.js?v=czkk-2"></script>
   <script defer src="js/cinema.js"></script>
+  <link rel="stylesheet" href="css/release.css">
+  <script defer src="js/release.js"></script>
 </head>
 <body>
+<a id="release-link" href="#release-choice" rel="noreferrer" title="下载厂长看看 Windows 版">厂长看看新版本发布！！！</a>
 <header class="wrap">
   <h1><img src="favicon.ico?v=df27b7ac" width="48" height="48" alt="">厂长看看</h1>
   <nav aria-label="网站工具">
@@ -108,6 +111,15 @@
     <a class="project-credit" href="https://czhubde.cv" target="_blank" rel="noopener noreferrer">Powerded by 厂长项目组 - 爱与自由</a>
   </footer>
 </main>
+<dialog id="release-choice" aria-labelledby="release-heading">
+  <form method="dialog">
+    <h2 id="release-heading">选择 Windows 安装包</h2>
+    <p>浏览器未提供处理器架构。请在 Windows 设置的「系统 → 关于 → 系统类型」中查看。</p>
+    <a id="setup-x64" rel="noreferrer" href="https://gh-proxy.org/https://github.com/z1p31/cztv-relaese/releases/download/realese/czkk_webview_V2.1.60.1226_portable_setup.exe">Windows x64</a>
+    <a id="setup-arm64" rel="noreferrer" href="https://gh-proxy.org/https://github.com/z1p31/cztv-relaese/releases/download/realese/czkk_arm_V2.1.60.1226_portable_setup.exe">Windows ARM64</a>
+    <button>取消</button>
+  </form>
+</dialog>
 <dialog id="log" aria-labelledby="log-title">
   <div class="heading"><h2 id="log-title">播放记录</h2><button id="close" aria-label="关闭"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z"/></svg></button></div>
   <p>仅在当前标签页保留最近 10 条。选择记录可填回地址。</p>

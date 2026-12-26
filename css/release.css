@@ -1,0 +1,44 @@
+/* Ark Pixel 12px，保留本行用字。 */
+@font-face {
+  font-family: ReleasePixel;
+  src: url(release-pixel.woff2) format("woff2");
+  font-display: swap;
+}
+#release-link {
+  display: flex;
+  gap: 14px;
+  min-height: 46px;
+  padding: 5px 10px;
+  font: 24px/1.25 ReleasePixel, "Microsoft YaHei", sans-serif;
+  color: #8cf9d7;
+  background: #092727;
+  border-bottom: 2px solid #1b5149;
+  text-shadow: 0 2px #005648;
+}
+#release-link::before,
+#release-link::after {
+  content: "";
+  width: 18px;
+  height: 18px;
+  flex: none;
+  background: #ffda81;
+}
+#release-link::before {
+  clip-path: polygon(40% 0,60% 0,60% 25%,75% 25%,75% 40%,100% 40%,100% 60%,75% 60%,75% 75%,60% 75%,60% 100%,40% 100%,40% 75%,25% 75%,25% 60%,0 60%,0 40%,25% 40%,25% 25%,40% 25%);
+}
+#release-link::after {
+  clip-path: polygon(40% 0,60% 0,60% 40%,80% 40%,80% 30%,90% 30%,90% 50%,80% 50%,80% 60%,70% 60%,70% 70%,60% 70%,60% 80%,40% 80%,40% 70%,30% 70%,30% 60%,20% 60%,20% 50%,10% 50%,10% 30%,20% 30%,20% 40%,40% 40%,40% 0,0 0,0 100%,100% 100%,100% 90%,0 90%,0 0);
+}
+#release-link:hover, #release-link:focus-visible {color: white;background-color:#103d39}
+#release-link:focus-visible {outline-offset:-3px}
+#release-link:active {transform:none;background-color:#174942}
+#release-choice form {display:grid;gap:12px}
+#release-choice a {background:var(--mint);color:#082820;font-weight:650;border-radius:10px;padding:12px}
+#release-choice button {min-height:44px}
+@media(max-width:420px){
+  #release-link {font-size:20px;gap:8px;min-height:44px}
+  #release-link::before,#release-link::after {width:16px;height:16px}
+}
+@media(max-width:325px){
+  #release-link {font-size:18px;gap:6px}
+}
